@@ -7,7 +7,7 @@ function main
   B = [0,-25,0,0;-25,0,-25,0;0,-25,0,-25;0,0,-25,0];
 
   A = D + B;
-  T=-inv(D)*B
+  T=-inv(D)*B;
 
   xv= [0;0;0;0];
   vecb = [10;20;20;10];
@@ -39,7 +39,7 @@ function [xn, iter] = gaussSeidel(T,D, B, vecc, xv, tolerancia,n,b)
       endfor
       xn(i) = suma1 + suma2+vecc(i);
     endfor
-    diferencia = abs(max(xn-xv));
+    diferencia = max(abs(xn-xv));
     xv = xn;
     iter++;
   until diferencia < tolerancia

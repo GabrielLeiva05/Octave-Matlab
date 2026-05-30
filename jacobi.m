@@ -24,7 +24,7 @@ function [xn, iter] = jacobi(D, B, vecc, xv, tolerancia)
   iter = 0;
   do
     xn = -(inv(D))*B*xv + vecc;
-    diferencia = abs(max(xn-xv));
+    diferencia = max(abs(xn-xv));
     xv = xn;
     iter++;
   until diferencia < tolerancia
