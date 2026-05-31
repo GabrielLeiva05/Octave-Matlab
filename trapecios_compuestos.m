@@ -19,11 +19,11 @@ I2 = fx2(1)+fx2(long_fx2);
 suma_interior1 = 0;
 suma_interior2 = 0;
 
-for i=2:long_fx1
+for i=2:long_fx1-1
   suma_interior1 += 2*fx1(i);
 endfor
 
-for i =2:long_fx2
+for i =2:long_fx2-1
   suma_interior2 += 2*fx2(i);
 endfor
 
