@@ -1,0 +1,124 @@
+Interpolación y aproximación
+Dentro de interpolación:
+
+-Método Directo: se elige una base del conjunto {1,x,x^2,...,x^n}. se buscan los coeficientes haciendo y = PHI.a
+
+-Método de Lagrange: se elige como base del conjunto {l0, l1, l2, ... , ln} donde l son polinomios de lagrange. obtienen de la productoria de 0 a n con k!=i (x-xi)/(xk-xi). Los coeficientes de a serán los mismos que los de y. Para obtener el polinomio interpolante se realiza la sumatoria de yk.lk.
+
+-Método Newton: se toma como base polinomios de Newton del conjunto {n0, n1, n2, … , nn}.
+n0 = 1
+n1 = n0.(x-x0)
+n2 = n1.(x-x1)
+
+a0 = y0
+a1 = (y1-y0)/(x1-x0)
+a2 = ((y2-y1)/(x2-x1) - (y1-y0)/(x1-x0)) / (x2-x0)
+
+El polinomio interpolante se consigue haciendo la sumatoria de ak.nk
+
+-En aproximación:
+Se elige como base la misma que el método directo
+PHI TRANSPUESTA . PHI . a = PHI TRANSPUESTA . y
+
+En código: c = (A' * A) \ (A'* y)
+
+Integración y derivación
+-Newton coles
+Se basa en interpolar con polinomios de lagrange.
+Sería la sumatoria de yk.lk
+
+-Trapecio simple
+Entre dos puntos reemplazamos la curva por una recta. Se va a formar un trapecio y calculas el área.
+I = h/2 (y0 + y1), donde h = x1 - x0
+
+-Trapecio compuesto
+Lo mismo que el anterior pero dividimos el intervalo en distintos pedazos.
+I = h/2 (y0 + 2*sumatoria de y hasta yn-1 + yn)
+
+-Simpson simple
+Parecido a Newton coles pero con tres puntos. Se interpola mediante un polinomimo de lagrange de grado dos.
+I = h/3 (y0 + 4*y1 + y2)
+
+-Simpson compuesto
+I = h/3 (y0 + 4*sumatoria de pares en octave yi + 2*sumatoria de impares en octave yi + yn)
+
+Derivación
+-Derivadas primeras hacia adelante
+fs' = 1/h (fs+1 - fs)
+
+-Derivadas primeras hacia atrás
+fs' = 1/h (fs - fs-1)
+
+-Derivadas primeras central
+fs' = 1/2h (fs+1 - fs-1)
+
+-Derivadas primeras hacia adelante asimétricas
+fs' = 1/2h (-3fs + 4fs+1 -fs+2)
+
+-Derivadas primeras hacia atrás asimétricas
+fs' = 1/2h (3fs - 4fs-1 + fs-2)
+
+-Derivadas segundas central
+fs'' = 1/h^2 (fs+1 - 2*fs + fs-1)
+
+-Derivadas segundas asimétricas hacia adelante
+fs'' = 1/h^2 (2fs -5fs+1 + 4fs+2 - fs+3)
+
+-Derivadas segundas asimétricas hacia atrás
+fs'' = 1/h^2 (2fs -5fs-1 +4fs-2 -fs-3)
+
+EDO con valores iniciales
+-Método Euler
+ym' = f(xm, ym)
+ym+1 = ym + h*f(xm,ym)
+
+-Método Euler Mejorado
+ym' = f(xm, ym)
+recta_aux = ym +h*f(xm,ym)
+lm' = f(xm+h, recta_aux)
+phi = 1/2 (ym' + lm')
+ym+1 = ym + h*phi
+
+-Método Euler modificado
+k1 = f(xm, ym)
+Calculas un punto auxiliar central
+x_aux = xm + h/2	y_aux = ym + h/2 * k1
+kc = f(x_aux, y_aux)
+ym+1 = ym + h*kc
+
+-Runge Kutta
+k1 = h*f(xm,ym)
+xg = xm + h/2*omega
+yg = ym + k1/2*omega
+k2 = h*f(xg, yg)
+ym+1 = ym + (1-omega)*k1 + omega*k2
+
+Diferencia central
+
+Se parte de una formula M.ü + C.ú + K.u = R(t)
+
+Planteas M, C, K y una función que represente R.
+Planteas los datos iniciales.
+Obtenes la segunda derivada despejando de la fórmula.
+Se calculan G, D, H 
+G = (M +dt/2*C)^-1
+D = G(2M - dt^2*K)
+H = M^-1 (dt/2 * C -M)
+
+Si R y C no existen
+G = M^-1
+b no existe
+H = -G*M
+
+Se calcula el u_ant con series de Taylor
+u_ant = u0 + dt*ud0 + dt^2/2 * udd0
+
+reservas espacio para los u_sig
+u = zeros(..., N)
+u(:,1) = u0
+
+Haces la recurrencia
+b = dt^2 * G*R*t(i)
+u(:,i) = b + D*u(:,i-1)+ H*u_ant
+u_ant = u(:,i-1)
+

@@ -20,7 +20,7 @@ y(1) = 4;
 for i=2:long_x
   k1 = h * (f(x(i-1), y(i-1)));
   xg = x(i-1) + h/(2*omega);
-  yg = y(i-1) + h/(2*omega);
+  yg = y(i-1) + k1/(2*omega);
   k2 = h * f(xg, yg);
   y(i) = recta(y(i-1), omega, k1, k2);
 endfor
