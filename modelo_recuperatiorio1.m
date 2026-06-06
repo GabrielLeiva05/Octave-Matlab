@@ -37,8 +37,8 @@ disp("El mayor valor es: ");
 disp(maxY);
 disp("Se encuentra en el indice del vector y numero: ");
 disp(idxY);
-disp("Y su valor(instante) correspondiente es y(idxY): ");
-disp(y(idxY));
+disp("Y su valor(instante) correspondiente es t(idxY): ");
+disp(t(idxY));
 
 %Derivada numerica
 dydt = zeros(1,N);
