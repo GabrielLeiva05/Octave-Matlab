@@ -2,7 +2,7 @@
 
 clc, clear;
 
-function rdo = f(Y, K, M, inv_M)
+function rdo = f(Y, M, K, inv_M)
   u = Y(1:3);
 
   v = Y(4:6);
