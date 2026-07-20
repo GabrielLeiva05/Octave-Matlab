@@ -26,7 +26,7 @@ function rdo = derivada(delta, vector)
   endfor
 endfunction
 
-function rdo = integral_sc(vector)
+function rdo = integral_sc(delta,vector)
   N = length(vector);
 
   rdo = vector(1)+vector(end);
@@ -38,6 +38,8 @@ function rdo = integral_sc(vector)
       rdo += 2*vector(i);
     endif
   endfor
+
+  rdo *= delta/3;
 endfunction
 
 dt = 0.001;
@@ -107,7 +109,7 @@ plot(UL,v);
 ud0 = derivada(dx,u);
 ud02 = ud0.^2;
 
-I = integral_sc(ud02);
+I = integral_sc(dx,ud02);
 
 disp("El valor de la integral es: ");
 disp(I);
