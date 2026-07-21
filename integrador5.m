@@ -3,8 +3,8 @@
 clc, clear;
 
 function rdo = f(t, Y, dr)
-  z1 = Y(1); %z1 = y'
-  z2 = Y(2); %z2 = z1' = y''
+  z1 = Y(1); %z1 = y
+  z2 = Y(2); %z2 = z1' = y'
 
   m=0.1;
   T = 15000/13;
@@ -12,7 +12,7 @@ function rdo = f(t, Y, dr)
   omega1 = 5;
 
   rdo = [z2;
-         (p/m)*sin(omega1*t)-(4*T/(3*m*(dr^2)))];
+         (p/m)*sin(omega1*t)-(4*T/(3*m*(dr^2)))*z1];
 
 endfunction
 
