@@ -1,0 +1,81 @@
+%EJERCICIO INTEGRADOR 5
+
+clc, clear;
+
+function rdo = f(t, Y, dr)
+  z1 = Y(1); %z1 = y'
+  z2 = Y(2); %z2 = z1' = y''
+
+  m=0.1;
+  T = 15000/13;
+  p=10;
+  omega1 = 5;
+
+  rdo = [z2;
+         (p/m)*sin(omega1*t)-(4*T/(3*m*(dr^2)))];
+
+endfunction
+
+L = 100;
+dt = 0.01;
+t0 = 0;
+tf = 4;
+
+dr = L/2;
+
+t = t0:dt:tf;
+
+len_t = length(t);
+
+Y = zeros(2,len_t);
+Y(:,1) = [0;0];
+
+omega2 = 0.5;
+
+for i=2:len_t
+  k1 = dt*f(t(i-1),Y(:,i-1),dr);
+  xg = t(i-1)+dt/(2*omega2);
+  yg = Y(:,i-1)+k1/(2*omega2);
+  k2 = dt*f(xg,yg,dr);
+  Y(:,i)=Y(:,i-1)+(1-omega2)*k1+omega2*k2;
+endfor
+
+%grafico u(l/2,t) en todo t
+ul2 = Y(1,:);
+
+figure(1)
+plot(t,ul2);
+
+%grafico v(l/2,t) como funcion de u(l/2,t)
+vl2 = Y(2,:);
+
+figure(2)
+plot(ul2,vl2);
+
+%valores en ts=1
+ts = (1/dt)+1;
+
+u = [(4/3)*ul2(ts);
+     ul2(ts);
+     0];
+
+disp("Los valores en ts=1 son: ");
+disp(u);
+
+%Integro la expresion. Para ello la armo
+r = [0;L/2;L]; %3 nodos -> 2 intervalos
+
+e = u.*(2*pi*r); %expresion a integrar
+
+I = e(1)+e(end);
+
+for i=2:length(e)-1;
+  if (mod(i,2)==0)
+    I += 4*e(i);
+  else
+    I += 2*e(i);
+  endif
+endfor
+
+disp("La integral es: ");
+disp(I);
