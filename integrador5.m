@@ -77,7 +77,7 @@ for i=2:length(e)-1;
   endif
 endfor
 
-I *= dt/3;
+I *= dr/3;
 
 disp("La integral es: ");
 disp(I);
